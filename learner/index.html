@@ -134,25 +134,41 @@
     <p class="message" id="message" hidden>Abra esta página no Safari do seu iPhone ou iPad.</p>
     <p class="details" id="details"></p>
     <section class="help">
-      <h2>Na primeira vez</h2>
-      <p>Em Ajustes &gt; Geral &gt; VPN e Gerenciamento de Dispositivo, toque em Instituto de Pesquisas Eldorado e em Confiar.</p>
+      <h2 id="helpTitle">Na primeira vez</h2>
+      <p id="help">Em Ajustes &gt; Geral &gt; VPN e Gerenciamento de Dispositivo, toque em Instituto de Pesquisas Eldorado e em Confiar.</p>
     </section>
   </main>
 
   <script>
     const agent = navigator.userAgent;
-    const isMobile = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+    const hasTouch = navigator.maxTouchPoints > 1;
+    const isMac = /Macintosh/.test(agent) && !hasTouch;
+    const isMobile = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && hasTouch);
     const isSafari = !/CriOS|FxiOS|EdgiOS|OPiOS/.test(agent);
+    const action = document.getElementById('action');
 
     if (!isMobile || !isSafari) {
-      document.getElementById('action').hidden = true;
+      action.hidden = true;
       document.getElementById('message').hidden = false;
+    }
+
+    function showMacDownload(file) {
+      action.href = file;
+      action.download = 'Voya.zip';
+      action.textContent = 'Baixar';
+      action.hidden = false;
+      document.getElementById('message').hidden = true;
+      document.getElementById('helpTitle').textContent = 'Depois de baixar';
+      document.getElementById('help').textContent = 'Arraste o Voya para a pasta Aplicativos, abra e digite o seu código.';
     }
 
     fetch('version.json', { cache: 'no-store' })
       .then(response => response.json())
       .then(release => {
-        document.getElementById('details').textContent = `Versão ${release.version} · iOS 26 ou posterior`;
+        const offersMac = isMac && release.mac;
+        if (offersMac) showMacDownload(release.mac);
+        const system = offersMac ? 'macOS' : 'iOS';
+        document.getElementById('details').textContent = `Versão ${release.version} · ${system} 26 ou posterior`;
       })
       .catch(() => {});
   </script>
