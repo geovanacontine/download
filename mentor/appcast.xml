@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+    <channel>
+        <title>Voya</title>
+        <item>
+            <title>1.2</title>
+            <pubDate>Tue, 22 Dec 2026 13:08:24 -0300</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="plain-text">Teste</description>
+            <enclosure url="https://geovanacontine.github.io/download/mentor/Voya-2.zip" type="application/octet-stream" sparkle:edSignature="wRtZ9BzF6vbv5lF5SZLDz7leEw1KbBb+i0P3+cNgGGE/8+vol15QYmaSLEFsX4t8tZTmD9NR+h8UJH+vXLmFCQ==" length="3627785" />
+        </item>
+    </channel>
+</rss>
