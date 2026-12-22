@@ -1,5 +1,6 @@
 {
-  "build" : 0,
-  "notes" : "Teste",
-  "version" : "1.2"
+  "build" : 1,
+  "mac" : "Voya-1.zip",
+  "notes" : "New design!",
+  "version" : "1.0"
 }
