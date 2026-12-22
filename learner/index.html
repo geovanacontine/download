@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalar Voya</title>
+<meta name="theme-color" content="#0B1F2A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1F2A;
+    --ink-soft:#1B3444;
+    --paper:#F2F4F3;
+    --paper-edge:#DDE3E2;
+    --muted:#5C7080;
+    --signal:#FFB703;
+    --alert:#E5484D;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    background:var(--ink);
+    background-image:
+      radial-gradient(circle at 50% 0%, #16394B 0%, transparent 60%);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px calc(24px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .ticket{
+    width:100%;
+    max-width:420px;
+    background:var(--paper);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+    animation:rise .5s cubic-bezier(.2,.7,.3,1) both;
+  }
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- topo ---------- */
+
+  .head{padding:26px 24px 22px;border-bottom:1px solid var(--paper-edge)}
+
+  .eyebrow{
+    font-family:"Barlow Condensed",sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .wordmark{
+    font-family:"Barlow Condensed",sans-serif;
+    font-weight:700;
+    font-size:76px;
+    line-height:.86;
+    letter-spacing:-.01em;
+    text-transform:uppercase;
+    margin-top:10px;
+  }
+
+  .tagline{
+    font-size:15px;
+    color:var(--muted);
+    margin-top:8px;
+  }
+
+  .data{
+    display:flex;
+    gap:26px;
+    margin-top:20px;
+    padding-top:16px;
+    border-top:1px solid var(--paper-edge);
+  }
+  .data div{display:flex;flex-direction:column;gap:3px}
+  .data dt{
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .data dd{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500}
+
+  /* ---------- ação ---------- */
+
+  .action{padding:24px}
+
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    padding:19px 20px;
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:10px;
+    text-decoration:none;
+    font-family:"Barlow Condensed",sans-serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    transition:transform .12s ease, background .12s ease;
+  }
+  .btn:active{transform:scale(.985);background:var(--ink-soft)}
+  .btn:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+
+  .hint{
+    margin-top:12px;
+    font-size:13.5px;
+    line-height:1.5;
+    color:var(--muted);
+    text-align:center;
+  }
+
+  .warn{
+    display:none;
+    gap:10px;
+    margin-bottom:16px;
+    padding:14px 16px;
+    background:#FFF4D6;
+    border-left:3px solid var(--signal);
+    border-radius:6px;
+    font-size:14px;
+    line-height:1.5;
+  }
+  .warn.show{display:flex}
+  .warn b{font-weight:600}
+
+  /* ---------- picote ---------- */
+
+  .perf{
+    position:relative;
+    height:26px;
+    background:var(--paper);
+  }
+  .perf::before,.perf::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:26px;height:26px;
+    background:var(--ink);
+    border-radius:50%;
+    transform:translateY(-50%);
+  }
+  .perf::before{left:-13px}
+  .perf::after{right:-13px}
+  .perf span{
+    position:absolute;
+    top:50%;left:16px;right:16px;
+    border-top:2px dashed var(--paper-edge);
+  }
+
+  /* ---------- passos ---------- */
+
+  .stub{padding:4px 24px 28px}
+
+  .stub-title{
+    font-family:"Barlow Condensed",sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+
+  .stub-lede{font-size:14px;line-height:1.55;color:var(--muted);margin-bottom:20px}
+
+  ol{list-style:none;display:flex;flex-direction:column;gap:18px}
+
+  li{display:flex;gap:14px;align-items:flex-start}
+
+  .num{
+    flex:none;
+    width:26px;height:26px;
+    margin-top:1px;
+    border:1.5px solid var(--ink);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;font-weight:500;
+  }
+
+  .step p{font-size:15px;line-height:1.55}
+  .step p + p{margin-top:4px;font-size:13.5px;color:var(--muted)}
+
+  .path{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:13.5px;
+    background:#E4E9E8;
+    padding:2px 6px;
+    border-radius:4px;
+    white-space:nowrap;
+  }
+
+  .foot{
+    margin-top:24px;
+    padding-top:18px;
+    border-top:1px solid var(--paper-edge);
+    font-size:13px;
+    line-height:1.55;
+    color:var(--muted);
+  }
+
+  @media (max-width:360px){
+    .wordmark{font-size:62px}
+    .data{gap:18px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<main class="ticket">
+
+  <header class="head">
+    <p class="eyebrow">Instituto de Pesquisas Eldorado</p>
+    <h1 class="wordmark">Voya</h1>
+    <dl class="data">
+      <div><dt>Versão</dt><dd id="version">–</dd></div>
+      <div><dt>Sistema</dt><dd>iOS 18+</dd></div>
+      <div><dt>Uso</dt><dd>Interno</dd></div>
+    </dl>
+  </header>
+
+  <section class="action">
+    <div class="warn" id="warn">
+      <span>⚠️</span>
+      <span id="warnText"></span>
+    </div>
+    <a class="btn" href="itms-services://?action=download-manifest&amp;url=https://geovanacontine.github.io/download/learner/manifest.plist">Instalar</a>
+    <p class="hint">O ícone aparece na tela de início e a barra de progresso leva alguns segundos. Toque em <b>Instalar</b> quando o iPhone pedir confirmação.</p>
+  </section>
+
+  <div class="perf"><span></span></div>
+
+  <section class="stub">
+    <h2 class="stub-title">Depois de instalar</h2>
+    <p class="stub-lede">O app abre com um aviso de desenvolvedor não confiável. Isso é normal em apps internos — libere uma vez e não aparece de novo.</p>
+
+    <ol>
+      <li>
+        <span class="num">1</span>
+        <div class="step">
+          <p>Abra <span class="path">Ajustes</span> › <span class="path">Geral</span></p>
+        </div>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <div class="step">
+          <p>Toque em <b>VPN e Gerenciamento de Dispositivo</b></p>
+          <p>Fica bem no fim da lista.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <div class="step">
+          <p>Selecione <b>Instituto de Pesquisas Eldorado</b></p>
+          <p>Aparece em “App de Desenvolvedor Empresarial”.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">4</span>
+        <div class="step">
+          <p>Toque em <b>Confiar</b> e confirme</p>
+          <p>Pronto. O Voya já abre normalmente.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="foot">Não apareceu o item “VPN e Gerenciamento de Dispositivo”? Abra o Voya uma vez para o aviso ser criado e volte aos Ajustes.</p>
+  </section>
+
+</main>
+
+<script>
+  fetch('version.json', { cache: 'no-store' })
+    .then(function(response){ return response.json(); })
+    .then(function(release){ document.getElementById('version').textContent = release.version; })
+    .catch(function(){});
+
+  (function(){
+    var ua = navigator.userAgent;
+    var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Chrome|Android/.test(ua);
+    var warn = document.getElementById('warn');
+    var text = document.getElementById('warnText');
+
+    if (!isIOS) {
+      text.innerHTML = 'Esta instalação só funciona em <b>iPhone ou iPad</b>. Abra este link no seu aparelho.';
+      warn.classList.add('show');
+    } else if (!isSafari) {
+      text.innerHTML = 'Abra esta página no <b>Safari</b>. Outros navegadores não conseguem instalar o app.';
+      warn.classList.add('show');
+    }
+  })();
+</script>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Instalar Voya</title>
+<title>Baixar Voya para mentores</title>
 <meta name="theme-color" content="#0B1F2A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,9 +234,10 @@
   <header class="head">
     <p class="eyebrow">Instituto de Pesquisas Eldorado</p>
     <h1 class="wordmark">Voya</h1>
+    <p class="tagline">App dos mentores</p>
     <dl class="data">
-      <div><dt>Versão</dt><dd>1.6.0</dd></div>
-      <div><dt>Sistema</dt><dd>iOS 15+</dd></div>
+      <div><dt>Versão</dt><dd id="version">–</dd></div>
+      <div><dt>Sistema</dt><dd>macOS 26+</dd></div>
       <div><dt>Uso</dt><dd>Interno</dd></div>
     </dl>
   </header>
@@ -246,67 +247,65 @@
       <span>⚠️</span>
       <span id="warnText"></span>
     </div>
-    <a class="btn" href="itms-services://?action=download-manifest&amp;url=https://geovanacontine.github.io/download/manifest.plist">Instalar</a>
-    <p class="hint">O ícone aparece na tela de início e a barra de progresso leva alguns segundos. Toque em <b>Instalar</b> quando o iPhone pedir confirmação.</p>
+    <a class="btn" id="download" download="Voya.zip">Baixar</a>
+    <p class="hint">Você só precisa baixar uma vez. Depois, o app avisa quando houver uma versão nova.</p>
   </section>
 
   <div class="perf"><span></span></div>
 
   <section class="stub">
-    <h2 class="stub-title">Depois de instalar</h2>
-    <p class="stub-lede">O app abre com um aviso de desenvolvedor não confiável. Isso é normal em apps internos — libere uma vez e não aparece de novo.</p>
+    <h2 class="stub-title">Depois de baixar</h2>
 
     <ol>
       <li>
         <span class="num">1</span>
         <div class="step">
-          <p>Abra <span class="path">Ajustes</span> › <span class="path">Geral</span></p>
+          <p>Abra a pasta <span class="path">Downloads</span></p>
+          <p>Se aparecer o arquivo Voya.zip, dê dois cliques para abrir.</p>
         </div>
       </li>
       <li>
         <span class="num">2</span>
         <div class="step">
-          <p>Toque em <b>VPN e Gerenciamento de Dispositivo</b></p>
-          <p>Fica bem no fim da lista.</p>
+          <p>Arraste o <b>Voya</b> para a pasta <span class="path">Aplicativos</span></p>
+          <p>Faça isso antes de abrir o app, para as atualizações funcionarem.</p>
         </div>
       </li>
       <li>
         <span class="num">3</span>
         <div class="step">
-          <p>Selecione <b>Instituto de Pesquisas Eldorado</b></p>
-          <p>Aparece em “App de Desenvolvedor Empresarial”.</p>
-        </div>
-      </li>
-      <li>
-        <span class="num">4</span>
-        <div class="step">
-          <p>Toque em <b>Confiar</b> e confirme</p>
-          <p>Pronto. O Voya já abre normalmente.</p>
+          <p>Abra o <b>Voya</b> e digite o seu código</p>
+          <p>É o código de 8 números que você recebeu.</p>
         </div>
       </li>
     </ol>
-
-    <p class="foot">Não apareceu o item “VPN e Gerenciamento de Dispositivo”? Abra o Voya uma vez para o aviso ser criado e volte aos Ajustes.</p>
   </section>
 
 </main>
 
 <script>
   (function(){
-    var ua = navigator.userAgent;
-    var isIOS = /iPad|iPhone|iPod/.test(ua) ||
-                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Chrome|Android/.test(ua);
     var warn = document.getElementById('warn');
     var text = document.getElementById('warnText');
 
-    if (!isIOS) {
-      text.innerHTML = 'Esta instalação só funciona em <b>iPhone ou iPad</b>. Abra este link no seu aparelho.';
-      warn.classList.add('show');
-    } else if (!isSafari) {
-      text.innerHTML = 'Abra esta página no <b>Safari</b>. Outros navegadores não conseguem instalar o app.';
+    function show(message) {
+      text.innerHTML = message;
       warn.classList.add('show');
     }
+
+    if (!/Macintosh/.test(navigator.userAgent) || navigator.maxTouchPoints > 1) {
+      show('Este app só funciona no <b>Mac</b>. Abra este link no seu computador.');
+    }
+
+    fetch('version.json', { cache: 'no-store' })
+      .then(function(response){ return response.json(); })
+      .then(function(release){
+        document.getElementById('version').textContent = release.version;
+        document.getElementById('download').href = 'Voya-' + release.build + '.zip';
+      })
+      .catch(function(){
+        show('Não foi possível carregar o app. Recarregue a página.');
+      });
   })();
 </script>
 
