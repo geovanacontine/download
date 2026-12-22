@@ -3,13 +3,13 @@
     <channel>
         <title>Voya</title>
         <item>
-            <title>1.0</title>
-            <pubDate>Tue, 22 Dec 2026 15:00:07 -0300</pubDate>
-            <sparkle:version>1</sparkle:version>
-            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <title>1.1</title>
+            <pubDate>Tue, 22 Dec 2026 17:05:34 -0300</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="plain-text">New design!</description>
-            <enclosure url="https://geovanacontine.github.io/download/mentor/Voya-1.zip" type="application/octet-stream" sparkle:edSignature="j6Wau9QAzd4hVCPH6/8vaBVLUpgagEppkRPob9BexHgGTCXUt8AmaR6jJ9ZK3CQXFto41Hd44JrPNM2uYiepDA==" length="3627802" />
+            <description sparkle:format="plain-text">Nova aba de Relatórios, com possibilidade de exportar o arquivo pdf</description>
+            <enclosure url="https://geovanacontine.github.io/download/mentor/Voya-2.zip" type="application/octet-stream" sparkle:edSignature="agXiKVJVxybkWmULaHiUAHQ3D+FZt6LBo81Ga+qG2FFl1JFc3VxSipSQH2ZCCwA3vvWWKZ5KnuMF9aqy/T1nCw==" length="3846780" />
         </item>
     </channel>
 </rss>
