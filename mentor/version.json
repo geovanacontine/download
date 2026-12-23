@@ -1,6 +1,6 @@
 {
-  "build" : 2,
-  "mac" : "Voya-2.zip",
-  "notes" : "Nova aba de Relatórios, com possibilidade de exportar o arquivo pdf",
-  "version" : "1.1"
+  "build" : 3,
+  "mac" : "Voya-3.zip",
+  "notes" : "Pedidos sem atestado agora podem ser aprovados ou recusados, opção de idioma nos ajustes, contagem de registros nas presenças, relatórios mais simples e fotos carregando aos poucos.",
+  "version" : "1.1.1"
 }
