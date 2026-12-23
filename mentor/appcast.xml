@@ -3,13 +3,13 @@
     <channel>
         <title>Voya</title>
         <item>
-            <title>1.1.1</title>
-            <pubDate>Wed, 23 Dec 2026 16:29:12 -0300</pubDate>
-            <sparkle:version>3</sparkle:version>
-            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <title>1.1.2</title>
+            <pubDate>Wed, 23 Dec 2026 17:51:24 -0300</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="plain-text">Pedidos sem atestado agora podem ser aprovados ou recusados, opção de idioma nos ajustes, contagem de registros nas presenças, relatórios mais simples e fotos carregando aos poucos.</description>
-            <enclosure url="https://geovanacontine.github.io/download/mentor/Voya-3.zip" type="application/octet-stream" sparkle:edSignature="t7j5Ah80QgJ8Oa0dtgnyPsrUfaKoy5VtgnXbhVg84qWoNaT8lw7WfeSXFLVf+tudIryQhBWDZzgEL0OUU8foCQ==" length="3846918" />
+            <description sparkle:format="plain-text">Controle a Apple TV do lab direto pelo Mentor.</description>
+            <enclosure url="https://geovanacontine.github.io/download/mentor/Voya-4.zip" type="application/octet-stream" sparkle:edSignature="mBQi8lw/1uccLmxqY29BrKO60mO1wYAt4GWyzyFP5o4a2rqlalPJKK3Jd4qhMsVG4ElIO2F0+fpQ7HmTmyurDA==" length="3986863" />
         </item>
     </channel>
 </rss>

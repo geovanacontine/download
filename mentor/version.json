@@ -1,6 +1,6 @@
 {
-  "build" : 3,
-  "mac" : "Voya-3.zip",
-  "notes" : "Pedidos sem atestado agora podem ser aprovados ou recusados, opção de idioma nos ajustes, contagem de registros nas presenças, relatórios mais simples e fotos carregando aos poucos.",
-  "version" : "1.1.1"
+  "build" : 4,
+  "mac" : "Voya-4.zip",
+  "notes" : "Controle a Apple TV do lab direto pelo Mentor.",
+  "version" : "1.1.2"
 }
