@@ -1,6 +1,6 @@
 {
-  "build" : 1,
-  "mac" : "Voya-1.zip",
-  "notes" : "New design!",
-  "version" : "1.0"
+  "build" : 2,
+  "mac" : "Voya-2.zip",
+  "notes" : "Receba uma notificação quando seu pedido for aprovado ou recusado e toque para abri-lo. Pedidos sem atestado agora passam pelo mentor, há opção de idioma no perfil e as opções de resposta de cada dia estão mais claras.",
+  "version" : "1.0.1"
 }
